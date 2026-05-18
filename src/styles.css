@@ -8,6 +8,10 @@ body,
   min-height: 100%;
 }
 
+html {
+  overflow-x: auto;
+}
+
 body {
   margin: 0;
   color: #17202a;
@@ -16,6 +20,7 @@ body {
     radial-gradient(circle at top right, rgba(212, 141, 74, 0.14), transparent 30%),
     linear-gradient(180deg, #fcfaf7 0%, #f5efe7 100%);
   font-family: 'Avenir Next', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  overflow-x: auto;
 }
 
 button,
@@ -29,6 +34,7 @@ button {
 
 #root {
   padding: 18px;
+  overflow-x: auto;
 }
 
 .plan-wrap {
@@ -42,7 +48,7 @@ button {
   --accent-3: #314b7a;
   --shadow: 0 24px 70px rgba(31, 41, 55, 0.12);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   max-width: 1240px;
   margin: 0 auto;
   padding: clamp(16px, 2vw, 28px);
@@ -657,6 +663,12 @@ button {
 @media (max-width: 720px) {
   #root {
     padding: 12px;
+  }
+
+  html,
+  body,
+  #root {
+    min-width: 980px;
   }
 
   .plan-wrap,
