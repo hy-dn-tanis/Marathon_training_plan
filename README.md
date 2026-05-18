@@ -12,13 +12,13 @@ Static React app for recalculating a 19-week marathon training plan directly in 
 
 1. Push this repository to GitHub.
 2. Keep `base` in `vite.config.js` set to your repo path:
-   - `base: '/personal-training-assistant/'`
+   - `base: '/Marathon_training_plan/'`
 3. Deploy from your local machine:
    - `npm run deploy`
 4. In GitHub, open repository Settings > Pages and set source to `gh-pages` branch.
 
 Your site URL will be:
-- `https://<your-username>.github.io/personal-training-assistant/`
+- `https://<your-username>.github.io/Marathon_training_plan/`
 
 ## Settings
 
