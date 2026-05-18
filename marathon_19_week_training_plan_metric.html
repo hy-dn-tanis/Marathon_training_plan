@@ -1,0 +1,1354 @@
+
+<h2 class="sr-only">19-week marathon training plan with adjustable target finish time, run days, and base volume</h2>
+
+<style>
+  .plan-wrap {
+    --bg: #f4efe8;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel-strong: rgba(255, 255, 255, 0.92);
+    --text: #17202a;
+    --muted: #5d6b75;
+    --line: rgba(23, 32, 42, 0.1);
+    --line-strong: rgba(23, 32, 42, 0.16);
+    --accent: #287c78;
+    --accent-2: #d48d4a;
+    --accent-3: #314b7a;
+    --shadow: 0 24px 70px rgba(31, 41, 55, 0.12);
+    position: relative;
+    overflow: hidden;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(16px, 2vw, 28px);
+    color: var(--text);
+    font-family: var(--font-sans, "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif);
+    background:
+      radial-gradient(circle at top left, rgba(40, 124, 120, 0.16), transparent 34%),
+      radial-gradient(circle at top right, rgba(212, 141, 74, 0.14), transparent 30%),
+      linear-gradient(180deg, #fcfaf7 0%, #f5efe7 100%);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .plan-wrap::before,
+  .plan-wrap::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.26;
+    pointer-events: none;
+  }
+
+  .plan-wrap::before {
+    top: -90px;
+    right: -100px;
+    background: rgba(49, 75, 122, 0.3);
+  }
+
+  .plan-wrap::after {
+    left: -110px;
+    bottom: -110px;
+    background: rgba(40, 124, 120, 0.28);
+  }
+
+  .plan-header {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 1.2rem 1.2rem 1.4rem;
+    background: var(--panel-strong);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+  }
+
+  .hero-top {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+  }
+
+  .plan-header h1 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 50px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .plan-header p {
+    margin: 0;
+    max-width: 72ch;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .hero-chip strong { font-weight: 800; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 14px 14px 13px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 242, 235, 0.9));
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 24px rgba(31, 41, 55, 0.06);
+  }
+
+  .stat-label {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-value {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+
+  .stat-note {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0.8rem;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px;
+    margin: 0 0 1rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+  }
+
+  .tab-btn {
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .tab-btn:hover {
+    background: rgba(40, 124, 120, 0.08);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--accent), #1f6b67);
+    color: white;
+    border-color: rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 22px rgba(40, 124, 120, 0.22);
+    font-weight: 700;
+  }
+
+  .panel-shell {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .panel-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(16px, 2vw, 22px);
+    box-shadow: 0 12px 30px rgba(31, 41, 55, 0.06);
+    backdrop-filter: blur(16px);
+  }
+
+  .section-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0 0 0.85rem;
+  }
+
+  .phase-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 0.85rem;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(40, 124, 120, 0.1);
+    color: var(--accent-3);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .phase-intro {
+    margin: 0 0 1rem;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .table-shell {
+    overflow-x: auto;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .week-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+  }
+
+  .week-table th {
+    text-align: left;
+    padding: 12px 14px;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+    background: rgba(247, 243, 238, 0.85);
+  }
+
+  .week-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    vertical-align: top;
+    line-height: 1.5;
+    background: transparent;
+  }
+
+  .week-table tr:last-child td { border-bottom: none; }
+  .week-table tr:hover td { background: rgba(40, 124, 120, 0.06); }
+
+  .wk-num {
+    font-weight: 800;
+    min-width: 40px;
+    white-space: nowrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .badge-recovery { background: #e4f5ed; color: #11694f; }
+  .badge-race { background: #fbebde; color: #9b4d1e; }
+  .badge-peak { background: #eae9fb; color: #3a387f; }
+
+  .km-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .mileage-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(23, 32, 42, 0.08);
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .mileage-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2f9a92, #7d73e1);
+  }
+
+  .key-principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .kp {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 242, 235, 0.88));
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 24px rgba(31, 41, 55, 0.05);
+  }
+
+  .kp i {
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .kp-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+
+  .kp-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .pace-zone {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .pz {
+    min-width: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 242, 235, 0.88));
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 24px rgba(31, 41, 55, 0.05);
+  }
+
+  .pz-name {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .pz-pace {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .pz-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .note-box {
+    margin-top: 1rem;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(40, 124, 120, 0.18);
+    background: linear-gradient(180deg, rgba(40, 124, 120, 0.09), rgba(255, 255, 255, 0.72));
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .mini-panel {
+    padding: 14px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.68);
+  }
+
+  .mini-panel-title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .phase-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .phase-card {
+    padding: 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 22px rgba(31, 41, 55, 0.05);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .phase-card-name {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent-3);
+  }
+
+  .phase-card-meta {
+    display: grid;
+    gap: 2px;
+    justify-items: start;
+    margin: 0 0 8px;
+    min-width: 0;
+  }
+
+  .phase-card-weeks {
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--muted);
+  }
+
+  .phase-card-km {
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .phase-card-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .control-panel {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1rem;
+    padding: 16px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 12px 30px rgba(31, 41, 55, 0.06);
+    backdrop-filter: blur(16px);
+  }
+
+  .control-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 14px;
+  }
+
+  .control-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .control-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .control-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-3);
+  }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .slider-card {
+    padding: 14px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 243, 238, 0.9));
+  }
+
+  .slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    align-items: baseline;
+  }
+
+  .slider-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .slider-value {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .slider-hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .slider-card input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+
+  .slider-meta {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .control-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .action-btn.primary {
+    background: linear-gradient(135deg, var(--accent), #1f6b67);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 10px 22px rgba(40, 124, 120, 0.22);
+  }
+
+  .action-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .subsection-title {
+    margin: 1.2rem 0 0.8rem;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 980px) {
+    .slider-grid,
+    .hero-stats,
+    .phase-rail,
+    .split-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .plan-wrap {
+      border-radius: 22px;
+      padding: 12px;
+    }
+
+    .plan-header,
+    .panel-card {
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .slider-grid,
+    .hero-stats,
+    .phase-rail,
+    .split-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tabs {
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+  }
+</style>
+
+<div class="plan-wrap">
+  <div class="plan-header">
+    <div class="hero-top">
+      <p class="eyebrow">Personal training plan</p>
+      <h1>19-week marathon training plan</h1>
+      <p>Use the sliders to adjust target finish time, run frequency, and starting volume, then confirm to rebuild the plan around the new inputs.</p>
+    </div>
+    <div class="hero-chips">
+      <span class="hero-chip"><strong id="chip-target">4:08</strong> target</span>
+      <span class="hero-chip"><strong id="chip-days">5</strong> run days</span>
+      <span class="hero-chip"><strong id="chip-peak">67 km</strong> peak week</span>
+      <span class="hero-chip"><strong id="chip-long">32 km</strong> longest run</span>
+      <span class="hero-chip"><strong id="chip-mp">5:53 /km</strong> MP</span>
+    </div>
+    <div class="hero-stats" id="hero-stats"></div>
+  </div>
+
+  <div class="control-panel">
+    <div class="control-head">
+      <div>
+        <p class="control-title">Recalibrate plan inputs</p>
+        <p class="control-subtitle">Adjust the draft values below, then confirm to rebuild the entire plan around the new target.</p>
+      </div>
+      <div class="control-status" id="control-status">Draft changes not applied</div>
+    </div>
+
+    <div class="slider-grid">
+      <div class="slider-card">
+        <div class="slider-label-row">
+          <p class="slider-label">Target finish time</p>
+          <div class="slider-value" id="target-readout">4:08</div>
+        </div>
+        <input id="target-slider" type="range" min="225" max="300" step="1" value="248" />
+        <div class="slider-meta"><span>3:45</span><span>5:00</span></div>
+        <p class="slider-hint">This drives marathon pace, tempo pace, and the overall workload distribution.</p>
+      </div>
+
+      <div class="slider-card">
+        <div class="slider-label-row">
+          <p class="slider-label">Days per week</p>
+          <div class="slider-value" id="days-readout">5</div>
+        </div>
+        <input id="days-slider" type="range" min="2" max="7" step="1" value="5" />
+        <div class="slider-meta"><span>2 days</span><span>7 days</span></div>
+        <p class="slider-hint">More days spread the load thinner; fewer days make each session slightly fuller.</p>
+      </div>
+
+      <div class="slider-card">
+        <div class="slider-label-row">
+          <p class="slider-label">Base weekly volume</p>
+          <div class="slider-value" id="base-readout">35 km</div>
+        </div>
+        <input id="base-slider" type="range" min="20" max="50" step="1" value="35" />
+        <div class="slider-meta"><span>20 km</span><span>50 km</span></div>
+        <p class="slider-hint">This is the starting point the rest of the 19-week progression is built from.</p>
+      </div>
+    </div>
+
+    <div class="control-actions">
+      <button class="action-btn" id="reset-settings-btn" type="button">Reset</button>
+      <button class="action-btn primary" id="apply-settings-btn" type="button">Apply and rebuild plan</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="phase-tabs">
+    <button class="tab-btn active" onclick="showPhase('overview')">Overview</button>
+    <button class="tab-btn" onclick="showPhase('base')">Phase 1 — Base (wks 1–5)</button>
+    <button class="tab-btn" onclick="showPhase('build')">Phase 2 — Build (wks 6–11)</button>
+    <button class="tab-btn" onclick="showPhase('peak')">Phase 3 — Peak (wks 12–15)</button>
+    <button class="tab-btn" onclick="showPhase('taper')">Phase 4 — Taper (wks 16–19)</button>
+    <button class="tab-btn" onclick="showPhase('paces')">Pace zones</button>
+  </div>
+
+  <div class="panel-shell">
+    <div id="phase-overview" class="panel-card">
+      <p class="section-title">Key principles</p>
+      <div class="key-principles">
+        <div class="kp"><i class="ti ti-trending-up" aria-hidden="true"></i><div class="kp-title">80/20 intensity split</div><div class="kp-body">80% of runs at easy/conversational pace. Only 20% at tempo or faster.</div></div>
+        <div class="kp"><i class="ti ti-calendar" aria-hidden="true"></i><div class="kp-title">10% mileage rule</div><div class="kp-body">Weekly volume never jumps more than 10% except after scheduled cutback weeks.</div></div>
+        <div class="kp"><i class="ti ti-refresh" aria-hidden="true"></i><div class="kp-title">Cutback weeks</div><div class="kp-body">Every 3–4 weeks, volume drops ~20% for recovery and adaptation.</div></div>
+        <div class="kp"><i class="ti ti-moon" aria-hidden="true"></i><div class="kp-title">Sleep & recovery</div><div class="kp-body">Sleep is your primary adaptation tool. Prioritize 7–9 hrs given your schedule.</div></div>
+        <div class="kp"><i class="ti ti-droplet" aria-hidden="true"></i><div class="kp-title">Nutrition timing</div><div class="kp-body">Practice race-day fueling on all long runs over 22 km.</div></div>
+      </div>
+
+      <p class="subsection-title">Weekly volume progression</p>
+      <div class="table-shell">
+        <table class="week-table">
+          <thead><tr><th>Week</th><th>Phase</th><th>Kilometres</th><th>Key workout</th></tr></thead>
+          <tbody id="overview-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="phase-base" class="panel-card" style="display:none">
+      <p class="phase-label">Phase 1 · Base building · Weeks 1–5</p>
+      <p class="phase-intro">Goal: establish aerobic base, build the habit, protect connective tissue. Every run should feel comfortable. No heroics.</p>
+      <div class="table-shell">
+        <table class="week-table">
+          <thead><tr><th style="width:36px">Wk</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat (long)</th><th>Sun</th></tr></thead>
+          <tbody id="base-body"></tbody>
+        </table>
+      </div>
+      <div class="note-box">Easy pace is the foundation of this phase. If you finish a run feeling like you could have gone further — good. That's the point.</div>
+    </div>
+
+    <div id="phase-build" class="panel-card" style="display:none">
+      <p class="phase-label">Phase 2 · Build · Weeks 6–11</p>
+      <p class="phase-intro">Goal: introduce quality work — tempo runs and marathon-pace kilometres. Long run extends to 29–32 km.</p>
+      <div class="table-shell">
+        <table class="week-table">
+          <thead><tr><th style="width:36px">Wk</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat (long)</th><th>Sun</th></tr></thead>
+          <tbody id="build-body"></tbody>
+        </table>
+      </div>
+      <div class="note-box">Tempo runs should feel "comfortably hard" — you can speak a sentence but not hold a conversation. Marathon-pace kilometres should feel almost too easy at first.</div>
+    </div>
+
+    <div id="phase-peak" class="panel-card" style="display:none">
+      <p class="phase-label">Phase 3 · Peak · Weeks 12–15</p>
+      <p class="phase-intro">Goal: peak fitness with your longest long runs and highest weekly volume. Week 14 is your peak. Week 15 is a cutback before taper.</p>
+      <div class="table-shell">
+        <table class="week-table">
+          <thead><tr><th style="width:36px">Wk</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat (long)</th><th>Sun</th></tr></thead>
+          <tbody id="peak-body"></tbody>
+        </table>
+      </div>
+      <div class="note-box">Week 14 long run: This is your most important training run. Aim for 32 km, running the final 10 km at marathon pace (MP). Fuel exactly as you plan to on race day.</div>
+    </div>
+
+    <div id="phase-taper" class="panel-card" style="display:none">
+      <p class="phase-label">Phase 4 · Taper · Weeks 16–19</p>
+      <p class="phase-intro">Goal: absorb fitness, arrive at the start line fresh. Volume drops significantly but quality is maintained. Taper anxiety is normal — do not add extra kilometres.</p>
+      <div class="table-shell">
+        <table class="week-table">
+          <thead><tr><th style="width:36px">Wk</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+          <tbody id="taper-body"></tbody>
+        </table>
+      </div>
+      <div class="note-box">Race week: no new workouts. Short shakeout runs only. Trust the training. Your legs will feel heavy Tuesday and bouncy by Saturday — that's normal.</div>
+    </div>
+
+    <div id="phase-paces" class="panel-card" style="display:none">
+      <p class="section-title">Training pace zones</p>
+      <p class="phase-intro" id="pace-intro">Based on target finish of 4:08 (midpoint of 3:45–4:30). Adjust if tracking closer to either end.</p>
+      <div class="pace-zone" id="pace-zone-grid">
+      </div>
+
+      <p class="subsection-title">Typical weekly structure</p>
+      <div class="table-shell">
+        <table class="week-table">
+          <thead><tr><th>Day</th><th>Session</th><th>Notes</th></tr></thead>
+          <tbody id="weekly-structure-body"></tbody>
+        </table>
+      </div>
+
+      <p class="subsection-title">Fueling on long runs</p>
+      <div class="table-shell">
+        <table class="week-table">
+          <thead><tr><th>Run length</th><th>Fuel strategy</th></tr></thead>
+          <tbody id="fueling-body"></tbody>
+        </table>
+      </div>
+      <div class="note-box" id="fueling-note">Never try a new gel, shoe, or clothing item on race day. Long runs are your dress rehearsals — treat them as such.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_SETTINGS = {
+  targetMinutes: 248,
+  daysPerWeek: 5,
+  baseVolume: 35,
+};
+
+const WEEK_BLUEPRINTS = [
+  { wk: 1, phaseKey: 'base', phaseLabel: 'Base', multiplier: 1.00 },
+  { wk: 2, phaseKey: 'base', phaseLabel: 'Base', multiplier: 1.08 },
+  { wk: 3, phaseKey: 'base', phaseLabel: 'Base', multiplier: 1.18 },
+  { wk: 4, phaseKey: 'base', phaseLabel: 'Base ↓', multiplier: 0.90, cut: true },
+  { wk: 5, phaseKey: 'base', phaseLabel: 'Base', multiplier: 1.25 },
+  { wk: 6, phaseKey: 'build', phaseLabel: 'Build', multiplier: 1.35 },
+  { wk: 7, phaseKey: 'build', phaseLabel: 'Build', multiplier: 1.45 },
+  { wk: 8, phaseKey: 'build', phaseLabel: 'Build ↓', multiplier: 1.10, cut: true },
+  { wk: 9, phaseKey: 'build', phaseLabel: 'Build', multiplier: 1.60 },
+  { wk: 10, phaseKey: 'build', phaseLabel: 'Build', multiplier: 1.68 },
+  { wk: 11, phaseKey: 'build', phaseLabel: 'Build ↓', multiplier: 1.25, cut: true },
+  { wk: 12, phaseKey: 'peak', phaseLabel: 'Peak', multiplier: 1.80 },
+  { wk: 13, phaseKey: 'peak', phaseLabel: 'Peak', multiplier: 1.92, peak: true },
+  { wk: 14, phaseKey: 'peak', phaseLabel: 'Peak', multiplier: 2.00, peak: true },
+  { wk: 15, phaseKey: 'peak', phaseLabel: 'Peak ↓', multiplier: 1.55, cut: true },
+  { wk: 16, phaseKey: 'taper', phaseLabel: 'Taper', multiplier: 1.28 },
+  { wk: 17, phaseKey: 'taper', phaseLabel: 'Taper', multiplier: 1.00 },
+  { wk: 18, phaseKey: 'taper', phaseLabel: 'Taper', multiplier: 0.74 },
+  { wk: 19, phaseKey: 'taper', phaseLabel: 'Race week', multiplier: 0.38, race: true },
+];
+
+const PHASE_TEXT = {
+  base: {
+    title: 'Base building',
+    description: 'Goal: establish the aerobic base, build the habit, and protect connective tissue.',
+  },
+  build: {
+    title: 'Build',
+    description: 'Goal: add quality work — tempo runs and marathon-pace kilometres.',
+  },
+  peak: {
+    title: 'Peak',
+    description: 'Goal: peak fitness with your longest long runs and highest weekly volume.',
+  },
+  taper: {
+    title: 'Taper',
+    description: 'Goal: absorb fitness, arrive at the start line fresh, and keep the legs sharp.',
+  },
+};
+
+let draftSettings = { ...DEFAULT_SETTINGS };
+let activeSettings = { ...DEFAULT_SETTINGS };
+let planModel = null;
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function formatDuration(totalMinutes) {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = Math.round(totalMinutes % 60).toString().padStart(2, '0');
+  return `${hours}:${minutes}`;
+}
+
+function formatPace(secondsPerKm) {
+  const rounded = Math.round(secondsPerKm);
+  const minutes = Math.floor(rounded / 60);
+  const seconds = (rounded % 60).toString().padStart(2, '0');
+  return `${minutes}:${seconds} /km`;
+}
+
+function splitKm(totalKm, parts) {
+  if (parts <= 0) return [];
+  const roundedTotal = Math.max(0, Math.round(totalKm));
+  const base = Math.floor(roundedTotal / parts);
+  let remainder = roundedTotal - base * parts;
+  return Array.from({ length: parts }, () => {
+    const value = base + (remainder > 0 ? 1 : 0);
+    if (remainder > 0) remainder -= 1;
+    return value;
+  });
+}
+
+function paceModel(targetMinutes) {
+  const marathonPace = (targetMinutes * 60) / 42.195;
+  return {
+    target: formatDuration(targetMinutes),
+    marathon: formatPace(marathonPace),
+    easy: `${formatPace(marathonPace + 72)}–${formatPace(marathonPace + 112)}`,
+    tempo: `${formatPace(marathonPace - 30)}–${formatPace(marathonPace - 10)}`,
+    longRun: `${formatPace(marathonPace + 82)}–${formatPace(marathonPace + 132)}`,
+    marathonPaceSeconds: marathonPace,
+  };
+}
+
+function weekWorkoutText(blueprint, longKm, workoutKm) {
+  if (blueprint.race) return 'Shakeouts + RACE DAY';
+  if (blueprint.phaseKey === 'base') return `Easy ${workoutKm} km + strides`;
+  if (blueprint.phaseKey === 'build') {
+    if (blueprint.wk === 6) return `${workoutKm} km w/ 3×1.6 km tempo`;
+    if (blueprint.wk === 7) return `${workoutKm} km w/ 6 km @ MP`;
+    if (blueprint.wk === 8) return 'Cutback week';
+    if (blueprint.wk === 9) return `${workoutKm} km w/ 6 km @ MP`;
+    if (blueprint.wk === 10) return `${workoutKm} km w/ 4×2 km tempo`;
+    return 'Cutback week';
+  }
+  if (blueprint.phaseKey === 'peak') {
+    if (blueprint.wk === 12) return `${workoutKm} km w/ 8 km @ MP`;
+    if (blueprint.wk === 13) return `${workoutKm} km w/ 5×1.6 km tempo`;
+    if (blueprint.wk === 14) return `${workoutKm} km w/ 10 km @ MP`;
+    return 'Cutback week';
+  }
+  if (blueprint.phaseKey === 'taper') {
+    if (blueprint.wk === 16) return `${workoutKm} km w/ 5 km @ MP`;
+    if (blueprint.wk === 17) return `${workoutKm} km w/ 5 km @ MP`;
+    if (blueprint.wk === 18) return `${workoutKm} km w/ 3 km @ MP`;
+  }
+  return `${workoutKm} km`;
+}
+
+function keyWorkoutText(blueprint, longKm) {
+  if (blueprint.race) return 'Shakeouts + RACE DAY';
+  if (blueprint.phaseKey === 'base') return `Easy long ${longKm} km`;
+  if (blueprint.phaseKey === 'build') {
+    if (blueprint.wk === 6) return `Long ${longKm} km + 3×1.6 km tempo`;
+    if (blueprint.wk === 7) return `Long ${longKm} km + 6 km @ MP`;
+    if (blueprint.wk === 8) return `Cutback — long ${longKm} km`;
+    if (blueprint.wk === 9) return `Long ${longKm} km + 6 km @ MP`;
+    if (blueprint.wk === 10) return `Long ${longKm} km + 4×2 km tempo`;
+    return `Cutback — long ${longKm} km`;
+  }
+  if (blueprint.phaseKey === 'peak') {
+    if (blueprint.wk === 12) return `Long ${longKm} km + 8 km @ MP`;
+    if (blueprint.wk === 13) return `Long ${longKm} km + 5×1.6 km tempo`;
+    if (blueprint.wk === 14) return `Long ${longKm} km + 10 km @ MP`;
+    return `Cutback — long ${longKm} km`;
+  }
+  if (blueprint.phaseKey === 'taper') {
+    if (blueprint.wk === 16) return `Long ${longKm} km, race pace work`;
+    if (blueprint.wk === 17) return `Long ${longKm} km, 5 km @ MP`;
+    if (blueprint.wk === 18) return `Long ${longKm} km, feel good`;
+  }
+  return `Long ${longKm} km`;
+}
+
+function buildDayMap(settings, blueprint, longKm, workoutKm, easyParts) {
+  const dayMap = {
+    mon: 'Rest',
+    tue: 'Rest',
+    wed: 'Rest',
+    thu: 'Rest',
+    fri: 'Rest',
+    sat: 'Rest',
+    sun: 'Rest',
+  };
+
+  if (blueprint.race) {
+    dayMap.tue = `Shakeout ${easyParts[0] || 5} km`;
+    dayMap.wed = `Shakeout ${easyParts[1] || 3} km`;
+    dayMap.fri = `Shakeout ${easyParts[2] || 2} km`;
+    dayMap.sun = 'RACE DAY';
+    return dayMap;
+  }
+
+  if (settings.daysPerWeek === 4) {
+    dayMap.tue = `Easy ${easyParts[0]} km`;
+    dayMap.thu = weekWorkoutText(blueprint, longKm, workoutKm);
+    dayMap.fri = `Easy ${easyParts[1]} km`;
+    dayMap.sat = `Long ${longKm} km (${blueprint.cut ? 'cutback' : 'easy'})`;
+    return dayMap;
+  }
+
+  if (settings.daysPerWeek === 6) {
+    dayMap.mon = `Recovery ${easyParts[0]} km`;
+    dayMap.tue = `Easy ${easyParts[1]} km`;
+    dayMap.wed = weekWorkoutText(blueprint, longKm, workoutKm);
+    dayMap.thu = `Easy ${easyParts[2]} km`;
+    dayMap.fri = `Easy ${easyParts[3]} km`;
+    dayMap.sat = `Long ${longKm} km (${blueprint.cut ? 'cutback' : blueprint.race ? 'race' : 'easy'})`;
+    return dayMap;
+  }
+
+  dayMap.tue = `Easy ${easyParts[0]} km`;
+  dayMap.wed = weekWorkoutText(blueprint, longKm, workoutKm);
+  dayMap.thu = `Easy ${easyParts[1]} km`;
+  dayMap.fri = `Easy ${easyParts[2]} km`;
+  dayMap.sat = `Long ${longKm} km (${blueprint.cut ? 'cutback' : 'easy'})`;
+  return dayMap;
+}
+
+function buildPlan(settings) {
+  const pace = paceModel(settings.targetMinutes);
+  const targetAdj = clamp(1 + (248 - settings.targetMinutes) / 240, 0.9, 1.12);
+  const daysAdj = 1 + (settings.daysPerWeek - 5) * 0.05;
+  const volumeScale = targetAdj * daysAdj;
+  const phaseFactors = {
+    base: { long: 0.38, workout: 0.08, minLong: 12, maxLong: 18 },
+    build: { long: 0.40, workout: 0.16, minLong: 16, maxLong: 28 },
+    peak: { long: 0.45, workout: 0.17, minLong: 22, maxLong: 32 },
+    taper: { long: 0.34, workout: 0.12, minLong: 13, maxLong: 22 },
+  };
+
+  const weeks = WEEK_BLUEPRINTS.map((blueprint) => {
+    const totalKm = Math.max(13, Math.round(settings.baseVolume * blueprint.multiplier * volumeScale));
+    const phaseFactor = phaseFactors[blueprint.phaseKey] || phaseFactors.base;
+    let longKm = blueprint.race ? 0 : clamp(Math.round(totalKm * phaseFactor.long), phaseFactor.minLong, Math.min(phaseFactor.maxLong, totalKm - 4));
+    if (blueprint.phaseKey === 'peak' && blueprint.wk === 14) {
+      longKm = clamp(Math.max(longKm, Math.round(totalKm * 0.48)), phaseFactor.minLong, Math.min(32, totalKm - 4));
+    }
+
+    let workoutKm = blueprint.race ? 0 : clamp(Math.round(totalKm * phaseFactor.workout), blueprint.phaseKey === 'base' ? 3 : 4, Math.max(4, totalKm - longKm - 6));
+    let easyKm = Math.max(0, totalKm - longKm - workoutKm);
+    const easyCount = blueprint.race ? 3 : Math.max(1, settings.daysPerWeek - 2);
+
+    if (easyKm < easyCount * 3) {
+      const deficit = easyCount * 3 - easyKm;
+      workoutKm = Math.max(3, workoutKm - Math.ceil(deficit * 0.4));
+      longKm = Math.max(0, longKm - Math.ceil(deficit * 0.6));
+      easyKm = Math.max(0, totalKm - longKm - workoutKm);
+    }
+
+    const easyParts = splitKm(easyKm, easyCount);
+    const sessions = buildDayMap(settings, blueprint, longKm, workoutKm, easyParts);
+
+    return {
+      ...blueprint,
+      totalKm,
+      longKm,
+      workoutKm,
+      easyKm,
+      sessions,
+      keyWorkout: keyWorkoutText(blueprint, longKm),
+    };
+  });
+
+  const peakWeek = weeks.reduce((best, current) => (current.totalKm > best.totalKm ? current : best), weeks[0]);
+  const longestRun = weeks.reduce((best, current) => (current.longKm > best.longKm ? current : best), weeks[0]);
+
+  const phaseSummaries = ['base', 'build', 'peak', 'taper'].map((phaseKey) => {
+    const phaseWeeks = weeks.filter((week) => week.phaseKey === phaseKey);
+    const minTotal = Math.min(...phaseWeeks.map((week) => week.totalKm));
+    const maxTotal = Math.max(...phaseWeeks.map((week) => week.totalKm));
+    const maxLong = Math.max(...phaseWeeks.map((week) => week.longKm));
+    return {
+      phaseKey,
+      name: PHASE_TEXT[phaseKey].title,
+      label: phaseKey === 'base' ? 'Weeks 1–5' : phaseKey === 'build' ? 'Weeks 6–11' : phaseKey === 'peak' ? 'Weeks 12–15' : 'Weeks 16–19',
+      km: `${minTotal}–${maxTotal} km`,
+      fill: maxTotal,
+      desc:
+        phaseKey === 'base'
+          ? 'Build the routine and stay very easy.'
+          : phaseKey === 'build'
+          ? 'Add marathon pace and tempo work.'
+          : phaseKey === 'peak'
+          ? 'Longest long runs and biggest aerobic load.'
+          : 'Reduce volume, keep sharpness, arrive fresh.',
+      maxLong,
+    };
+  });
+
+  return {
+    pace,
+    weeks,
+    peakWeek,
+    longestRun,
+    phaseSummaries,
+    settings,
+  };
+}
+
+function renderHeroStats(model) {
+  const heroStats = document.getElementById('hero-stats');
+  heroStats.innerHTML = [
+    statCard('Target finish', formatDuration(model.settings.targetMinutes), `Marathon pace ${model.pace.marathon}.`),
+    statCard('Peak week', `${model.peakWeek.totalKm} km`, `Week ${model.peakWeek.wk} is the highest load.`),
+    statCard('Longest run', `${model.longestRun.longKm} km`, `The longest long run in this version.`),
+    statCard('Run days', `${model.settings.daysPerWeek}`, 'Days per week in the current structure.'),
+  ].join('');
+}
+
+function renderHeroChips(model) {
+  document.getElementById('chip-target').textContent = model.pace.target;
+  document.getElementById('chip-days').textContent = `${model.settings.daysPerWeek}`;
+  document.getElementById('chip-peak').textContent = `${model.peakWeek.totalKm} km`;
+  document.getElementById('chip-long').textContent = `${model.longestRun.longKm} km`;
+  document.getElementById('chip-mp').textContent = model.pace.marathon;
+}
+
+function statCard(label, value, note) {
+  return `<div class="stat-card"><p class="stat-label">${label}</p><p class="stat-value">${value}</p><p class="stat-note">${note}</p></div>`;
+}
+
+function renderPhaseRail(model) {
+  const rail = document.getElementById('phase-rail');
+  if (!rail) return;
+  rail.innerHTML = model.phaseSummaries.map((phase) => `
+    <div class="phase-card">
+      <p class="phase-card-name">${phase.name}</p>
+      <div class="phase-card-meta">
+        <span class="phase-card-weeks">${phase.label}</span>
+        <span class="phase-card-km">${phase.km}</span>
+      </div>
+      <div class="mileage-bar" aria-hidden="true"><div class="mileage-fill" style="width:${Math.round((phase.fill / model.peakWeek.totalKm) * 100)}%"></div></div>
+      <p class="phase-card-desc">${phase.desc}</p>
+    </div>
+  `).join('');
+}
+
+function renderOverview(model) {
+  const tbody = document.getElementById('overview-body');
+  tbody.innerHTML = model.weeks.map((week) => {
+    const pct = Math.round((week.totalKm / model.peakWeek.totalKm) * 100);
+    let badge = '';
+    if (week.cut) badge = '<span class="badge badge-recovery">cutback</span>';
+    if (week.peak) badge = '<span class="badge badge-peak">peak</span>';
+    if (week.race) badge = '<span class="badge badge-race">race!</span>';
+    return `<tr>
+      <td class="wk-num">${week.wk}</td>
+      <td>${week.phaseLabel}${badge}</td>
+      <td><span class="km-pill">${week.totalKm} km</span><div class="mileage-bar"><div class="mileage-fill" style="width:${pct}%"></div></div></td>
+      <td style="color:var(--muted)">${week.keyWorkout}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderDayTable(id, rows, model) {
+  const tbody = document.getElementById(id);
+  if (!tbody) return;
+  tbody.innerHTML = rows.map((week) => {
+    const cells = [week.sessions.mon, week.sessions.tue, week.sessions.wed, week.sessions.thu, week.sessions.fri, week.sessions.sat, week.sessions.sun];
+    let rowStyle = '';
+    if (week.cut) rowStyle = 'background: rgba(212, 141, 74, 0.08);';
+    if (week.peak) rowStyle = 'background: rgba(125, 115, 225, 0.1);';
+    if (week.race) rowStyle = 'background: rgba(212, 92, 74, 0.1);';
+    let badge = '';
+    if (week.cut) badge = '<span class="badge badge-recovery">cutback</span>';
+    if (week.peak) badge = '<span class="badge badge-peak">peak</span>';
+    if (week.race) badge = '<span class="badge badge-race">race!</span>';
+    return `<tr style="${rowStyle}">
+      <td class="wk-num">${week.wk}${badge}</td>
+      ${cells.map((cell) => `<td>${cell}</td>`).join('')}
+    </tr>`;
+  }).join('');
+}
+
+function renderPaceSection(model) {
+  const paceIntro = document.getElementById('pace-intro');
+  const paceZoneGrid = document.getElementById('pace-zone-grid');
+  const weeklyStructureBody = document.getElementById('weekly-structure-body');
+  const fuelingBody = document.getElementById('fueling-body');
+  const fuelingNote = document.getElementById('fueling-note');
+
+  paceIntro.textContent = `Based on target finish of ${model.pace.target} and marathon pace of ${model.pace.marathon}. Adjust the sliders and apply again if you want a different structure.`;
+
+  paceZoneGrid.innerHTML = [
+    {
+      name: 'Easy (E)',
+      pace: model.pace.easy,
+      desc: 'Conversational. Most of your runs.',
+    },
+    {
+      name: 'Marathon Pace (MP)',
+      pace: model.pace.marathon,
+      desc: 'Race-day goal pace. Feels controlled.',
+    },
+    {
+      name: 'Tempo (T)',
+      pace: model.pace.tempo,
+      desc: 'Comfortably hard. Lactate threshold.',
+    },
+    {
+      name: 'Long Run (LR)',
+      pace: model.pace.longRun,
+      desc: 'Slower than easy. Time on feet.',
+    },
+  ].map((zone) => `
+    <div class="pz">
+      <div class="pz-name">${zone.name}</div>
+      <div class="pz-pace">${zone.pace}</div>
+      <div class="pz-desc">${zone.desc}</div>
+    </div>
+  `).join('');
+
+  const structureRows = model.settings.daysPerWeek === 4
+    ? [
+        ['Monday', 'Rest', 'Full rest or mobility work'],
+        ['Tuesday', 'Easy run', 'Aerobic work, keep it relaxed'],
+        ['Wednesday', 'Rest', 'Absorb the previous run'],
+        ['Thursday', 'Quality workout', 'Tempo or marathon-pace work'],
+        ['Friday', 'Easy run', 'Shake out the legs'],
+        ['Saturday', 'Long run', 'Core of the week'],
+        ['Sunday', 'Rest', 'Walk or stretch'],
+      ]
+    : model.settings.daysPerWeek === 6
+    ? [
+        ['Monday', 'Recovery run', 'Short, controlled, and very easy'],
+        ['Tuesday', 'Easy run', 'Aerobic support day'],
+        ['Wednesday', 'Quality workout', 'Tempo or marathon-pace work'],
+        ['Thursday', 'Easy run', 'Recovery effort'],
+        ['Friday', 'Easy run', 'Pre-long-run prep'],
+        ['Saturday', 'Long run', 'Core of the week'],
+        ['Sunday', 'Rest', 'Full recovery'],
+      ]
+    : [
+        ['Monday', 'Rest', 'Full rest after Saturday long run'],
+        ['Tuesday', 'Easy run', 'Shake out the legs'],
+        ['Wednesday', 'Quality workout', 'Tempo or marathon-pace kilometres'],
+        ['Thursday', 'Easy run', 'Recovery effort'],
+        ['Friday', 'Easy run', 'Pre-long-run prep, keep it easy'],
+        ['Saturday', 'Long run', 'Core of the week'],
+        ['Sunday', 'Rest', 'Active recovery or walk'],
+      ];
+
+  weeklyStructureBody.innerHTML = structureRows.map((row) => `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td></tr>`).join('');
+
+  const maxLong = model.longestRun.longKm;
+  fuelingBody.innerHTML = [
+    ['Under 16 km', 'Water only, no gel needed'],
+    ['16–22 km', '1 gel at km 12–13, water at all stops'],
+    ['22–29 km', 'Gel every 45 min from km 10 onward'],
+    [`29–${Math.max(32, maxLong)} km`, 'Gel every 40–45 min, electrolytes, practice race-day plan exactly'],
+  ].map((row) => `<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`).join('');
+
+  fuelingNote.textContent = `Peak long run in this version: ${maxLong} km. Never try a new gel, shoe, or clothing item on race day.`;
+}
+
+function renderPhaseIntroTexts(model) {
+  document.querySelector('#phase-base .phase-intro').textContent = `${PHASE_TEXT.base.description} This version uses ${model.settings.daysPerWeek} run days per week and starts from ${model.settings.baseVolume} km.`;
+  document.querySelector('#phase-build .phase-intro').textContent = `${PHASE_TEXT.build.description} The current target finish time is ${model.pace.target}, which sets marathon pace at ${model.pace.marathon}.`;
+  document.querySelector('#phase-peak .phase-intro').textContent = `${PHASE_TEXT.peak.description} Week ${model.peakWeek.wk} is the peak at ${model.peakWeek.totalKm} km.`;
+  document.querySelector('#phase-taper .phase-intro').textContent = `${PHASE_TEXT.taper.description} Volume drops after peak week while the key pace touches remain in place.`;
+}
+
+function syncControlReadouts() {
+  document.getElementById('target-readout').textContent = formatDuration(draftSettings.targetMinutes);
+  document.getElementById('days-readout').textContent = `${draftSettings.daysPerWeek}`;
+  document.getElementById('base-readout').textContent = `${draftSettings.baseVolume} km`;
+  document.getElementById('control-status').textContent = draftSettings.targetMinutes === activeSettings.targetMinutes && draftSettings.daysPerWeek === activeSettings.daysPerWeek && draftSettings.baseVolume === activeSettings.baseVolume
+    ? 'Plan is up to date'
+    : 'Draft changes not applied';
+}
+
+function renderAll() {
+  planModel = buildPlan(activeSettings);
+  renderHeroChips(planModel);
+  renderHeroStats(planModel);
+  renderOverview(planModel);
+  renderDayTable('base-body', planModel.weeks.filter((week) => week.phaseKey === 'base'));
+  renderDayTable('build-body', planModel.weeks.filter((week) => week.phaseKey === 'build'));
+  renderDayTable('peak-body', planModel.weeks.filter((week) => week.phaseKey === 'peak'));
+  renderDayTable('taper-body', planModel.weeks.filter((week) => week.phaseKey === 'taper'));
+  renderPaceSection(planModel);
+  renderPhaseIntroTexts(planModel);
+  syncControlReadouts();
+}
+
+function applyDraftSettings() {
+  activeSettings = { ...draftSettings };
+  renderAll();
+  document.getElementById('control-status').textContent = 'Plan recalibrated';
+}
+
+function resetSettings() {
+  draftSettings = { ...DEFAULT_SETTINGS };
+  activeSettings = { ...DEFAULT_SETTINGS };
+  document.getElementById('target-slider').value = `${DEFAULT_SETTINGS.targetMinutes}`;
+  document.getElementById('days-slider').value = `${DEFAULT_SETTINGS.daysPerWeek}`;
+  document.getElementById('base-slider').value = `${DEFAULT_SETTINGS.baseVolume}`;
+  renderAll();
+}
+
+function showPhase(id) {
+  ['overview', 'base', 'build', 'peak', 'taper', 'paces'].forEach((panelId) => {
+    const panel = document.getElementById('phase-' + panelId);
+    if (panel) panel.style.display = panelId === id ? '' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('onclick').includes("'" + id + "'"));
+  });
+}
+
+document.getElementById('target-slider').addEventListener('input', (event) => {
+  draftSettings.targetMinutes = Number(event.target.value);
+  syncControlReadouts();
+});
+
+document.getElementById('days-slider').addEventListener('input', (event) => {
+  draftSettings.daysPerWeek = Number(event.target.value);
+  syncControlReadouts();
+});
+
+document.getElementById('base-slider').addEventListener('input', (event) => {
+  draftSettings.baseVolume = Number(event.target.value);
+  syncControlReadouts();
+});
+
+document.getElementById('apply-settings-btn').addEventListener('click', applyDraftSettings);
+document.getElementById('reset-settings-btn').addEventListener('click', resetSettings);
+
+renderAll();
+</script>
